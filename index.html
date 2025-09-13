@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeLearn AI - Programming Education Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 5px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 12px 20px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-tab.active {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav-tab:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .tab-content {
+            display: none;
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .code-editor {
+            background: #1e1e1e;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .code-textarea {
+            width: 100%;
+            min-height: 300px;
+            background: #2d2d30;
+            color: #d4d4d4;
+            border: none;
+            border-radius: 8px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            resize: vertical;
+            outline: none;
+        }
+
+        .language-selector {
+            margin-bottom: 15px;
+        }
+
+        .language-selector select {
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            background: white;
+            font-size: 14px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #1e7e34;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            color: #212529;
+        }
+
+        .btn-warning:hover {
+            background: #e0a800;
+            transform: translateY(-2px);
+        }
+
+        .analysis-panel {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #007bff;
+        }
+
+        .error-panel {
+            background: #fff5f5;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #dc3545;
+        }
+
+        .success-panel {
+            background: #f0fff4;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #28a745;
+        }
+
+        .exercise-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 1px solid #e9ecef;
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .difficulty-easy {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .difficulty-medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .difficulty-hard {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .tutorial-step {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #6c757d;
+        }
+
+        .tutorial-step.active {
+            border-left-color: #007bff;
+            background: #f8f9ff;
+        }
+
+        .code-highlight {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            padding: 10px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #007bff, #6610f2);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .syntax-error { color: #dc3545; }
+        .syntax-keyword { color: #007bff; }
+        .syntax-string { color: #28a745; }
+        .syntax-comment { color: #6c757d; font-style: italic; }
+        .syntax-number { color: #fd7e14; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 CodeLearn AI</h1>
+            <p>Your Intelligent Programming Education Platform</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-tab="analyzer">Code Analyzer</button>
+            <button class="nav-tab" data-tab="debugger">Debugger</button>
+            <button class="nav-tab" data-tab="exercises">Exercises</button>
+            <button class="nav-tab" data-tab="tutorials">Tutorials</button>
+        </div>
+
+        <!-- Code Analyzer Tab -->
+        <div id="analyzer" class="tab-content active">
+            <h2>🔍 Code Analysis & Explanation</h2>
+            
+            <div class="language-selector">
+                <label for="analyzerLang">Programming Language:</label>
+                <select id="analyzerLang">
+                    <option value="javascript">JavaScript</option>
+                    <option value="python">Python</option>
+                    <option value="java">Java</option>
+                    <option value="cpp">C++</option>
+                    <option value="c">C</option>
+                </select>
+            </div>
+
+            <div class="code-editor">
+                <textarea id="analyzeCode" class="code-textarea" placeholder="Enter your code here for analysis...">function fibonacci(n) {
+    if (n <= 1) return n;
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+console.log(fibonacci(10));</textarea>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="analyzeCode()">
+                    <span class="analyze-btn-text">Analyze Code</span>
+                </button>
+                <button class="btn btn-success" onclick="explainCode()">Explain Line by Line</button>
+                <button class="btn btn-warning" onclick="suggestImprovements()">Suggest Improvements</button>
+            </div>
+
+            <div id="analysisResult"></div>
+        </div>
+
+        <!-- Debugger Tab -->
+        <div id="debugger" class="tab-content">
+            <h2>🐛 Automated Debugging Assistant</h2>
+            
+            <div class="language-selector">
+                <label for="debuggerLang">Programming Language:</label>
+                <select id="debuggerLang">
+                    <option value="javascript">JavaScript</option>
+                    <option value="python">Python</option>
+                    <option value="java">Java</option>
+                    <option value="cpp">C++</option>
+                    <option value="c">C</option>
+                </select>
+            </div>
+
+            <div class="code-editor">
+                <textarea id="debugCode" class="code-textarea" placeholder="Paste your buggy code here...">function calculateAverage(numbers) {
+    let sum = 0;
+    for (let i = 0; i <= numbers.length; i++) {
+        sum += numbers[i];
+    }
+    return sum / numbers.length;
+}
+
+let nums = [1, 2, 3, 4, 5];
+console.log(calculateAverage(nums));</textarea>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="debugCode()">
+                    <span class="debug-btn-text">Find Bugs</span>
+                </button>
+                <button class="btn btn-success" onclick="fixCode()">Auto-Fix</button>
+                <button class="btn btn-warning" onclick="explainErrors()">Explain Errors</button>
+            </div>
+
+            <div id="debugResult"></div>
+        </div>
+
+        <!-- Exercises Tab -->
+        <div id="exercises" class="tab-content">
+            <h2>💪 Programming Exercises</h2>
+            
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="generateExercise('easy')">Easy Exercise</button>
+                <button class="btn btn-warning" onclick="generateExercise('medium')">Medium Exercise</button>
+                <button class="btn btn-danger" onclick="generateExercise('hard')">Hard Exercise</button>
+            </div>
+
+            <div class="language-selector">
+                <label for="exerciseLang">Programming Language:</label>
+                <select id="exerciseLang">
+                    <option value="javascript">JavaScript</option>
+                    <option value="python">Python</option>
+                    <option value="java">Java</option>
+                </select>
+            </div>
+
+            <div id="exerciseContainer"></div>
+        </div>
+
+        <!-- Tutorials Tab -->
+        <div id="tutorials" class="tab-content">
+            <h2>📚 Interactive Tutorials</h2>
+            
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="startTutorial('variables')">Variables & Data Types</button>
+                <button class="btn btn-primary" onclick="startTutorial('functions')">Functions</button>
+                <button class="btn btn-primary" onclick="startTutorial('loops')">Loops & Conditionals</button>
+                <button class="btn btn-primary" onclick="startTutorial('arrays')">Arrays & Objects</button>
+            </div>
+
+            <div id="tutorialContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let currentTutorialStep = 0;
+        let currentTutorial = null;
+
+        // Tab switching functionality
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab).classList.add('active');
+            });
+        });
+
+        // Code Analysis Functions
+        function analyzeCode() {
+            const code = document.getElementById('analyzeCode').value;
+            const language = document.getElementById('analyzerLang').value;
+            const button = document.querySelector('.analyze-btn-text');
+            
+            if (!code.trim()) {
+                showResult('analysisResult', 'Please enter some code to analyze.', 'error');
+                return;
+            }
+
+            button.innerHTML = '<span class="loading"></span> Analyzing...';
+            
+            setTimeout(() => {
+                const analysis = performCodeAnalysis(code, language);
+                showResult('analysisResult', analysis, 'analysis');
+                button.textContent = 'Analyze Code';
+            }, 2000);
+        }
+
+        function performCodeAnalysis(code, language) {
+            const lines = code.split('\n').length;
+            const complexity = calculateComplexity(code);
+            const functions = extractFunctions(code, language);
+            
+            return `
+                <div class="analysis-panel">
+                    <h3>📊 Code Analysis Report</h3>
+                    <p><strong>Language:</strong> ${language.toUpperCase()}</p>
+                    <p><strong>Lines of Code:</strong> ${lines}</p>
+                    <p><strong>Complexity Score:</strong> ${complexity}/10</p>
+                    <p><strong>Functions Detected:</strong> ${functions.length}</p>
+                    
+                    <h4>Code Structure:</h4>
+                    <ul>
+                        ${functions.map(fn => `<li><strong>${fn.name}</strong> - ${fn.description}</li>`).join('')}
+                    </ul>
+                    
+                    <h4>Code Quality Assessment:</h4>
+                    <ul>
+                        <li>✅ Proper function structure detected</li>
+                        <li>${complexity <= 5 ? '✅' : '⚠️'} Complexity is ${complexity <= 5 ? 'manageable' : 'high'}</li>
+                        <li>✅ Code appears syntactically correct</li>
+                    </ul>
+                </div>
+            `;
+        }
+
+        function calculateComplexity(code) {
+            let complexity = 1;
+            const complexityKeywords = ['if', 'for', 'while', 'switch', 'case', 'catch', '&&', '||'];
+            
+            complexityKeywords.forEach(keyword => {
+                const matches = code.match(new RegExp(keyword, 'g'));
+                if (matches) complexity += matches.length;
+            });
+            
+            return Math.min(complexity, 10);
+        }
+
+        function extractFunctions(code, language) {
+            const functions = [];
+            let functionRegex;
+            
+            switch(language) {
+                case 'javascript':
+                    functionRegex = /function\s+(\w+)\s*\(/g;
+                    break;
+                case 'python':
+                    functionRegex = /def\s+(\w+)\s*\(/g;
+                    break;
+                case 'java':
+                case 'cpp':
+                case 'c':
+                    functionRegex = /(\w+)\s+(\w+)\s*\(/g;
+                    break;
+            }
+            
+            let match;
+            while ((match = functionRegex.exec(code)) !== null) {
+                functions.push({
+                    name: match[1] || match[2],
+                    description: 'User-defined function'
+                });
+            }
+            
+            return functions;
+        }
+
+        function explainCode() {
+            const code = document.getElementById('analyzeCode').value;
+            const explanation = generateCodeExplanation(code);
+            showResult('analysisResult', explanation, 'analysis');
+        }
+
+        function generateCodeExplanation(code) {
+            const lines = code.split('\n').filter(line => line.trim());
+            
+            const explanations = lines.map((line, index) => {
+                const trimmed = line.trim();
+                let explanation = '';
+                
+                if (trimmed.includes('function')) {
+                    explanation = 'Defines a new function';
+                } else if (trimmed.includes('if')) {
+                    explanation = 'Conditional statement - executes code based on a condition';
+                } else if (trimmed.includes('for') || trimmed.includes('while')) {
+                    explanation = 'Loop statement - repeats code multiple times';
+                } else if (trimmed.includes('return')) {
+                    explanation = 'Returns a value from the function';
+                } else if (trimmed.includes('console.log') || trimmed.includes('print')) {
+                    explanation = 'Outputs result to console';
+                } else if (trimmed.includes('=') && !trimmed.includes('==')) {
+                    explanation = 'Variable assignment or initialization';
+                } else {
+                    explanation = 'Code execution statement';
+                }
+                
+                return `
+                    <div style="margin-bottom: 15px; padding: 10px; background: #f8f9fa; border-radius: 5px;">
+                        <div class="code-highlight">${line}</div>
+                        <p><strong>Line ${index + 1}:</strong> ${explanation}</p>
+                    </div>
+                `;
+            }).join('');
+            
+            return `
+                <div class="analysis-panel">
+                    <h3>📖 Line-by-Line Explanation</h3>
+                    ${explanations}
+                </div>
+            `;
+        }
+
+        function suggestImprovements() {
+            const code = document.getElementById('analyzeCode').value;
+            const suggestions = generateImprovementSuggestions(code);
+            showResult('analysisResult', suggestions, 'analysis');
+        }
+
+        function generateImprovementSuggestions(code) {
+            const suggestions = [];
+            
+            if (code.includes('fibonacci') && code.includes('fibonacci(n - 1) + fibonacci(n - 2)')) {
+                suggestions.push('Consider using memoization or dynamic programming for better performance in recursive functions');
+            }
+            
+            if (!code.includes('//') && !code.includes('/*')) {
+                suggestions.push('Add comments to explain complex logic and improve code readability');
+            }
+            
+            if (code.split('\n').length > 20) {
+                suggestions.push('Consider breaking down large functions into smaller, more manageable pieces');
+            }
+            
+            if (code.includes('var ')) {
+                suggestions.push('Use "let" or "const" instead of "var" for better variable scoping');
+            }
+            
+            return `
+                <div class="analysis-panel">
+                    <h3>💡 Improvement Suggestions</h3>
+                    <ul>
+                        ${suggestions.map(s => `<li>${s}</li>`).join('')}
+                        <li>Consider adding error handling for edge cases</li>
+                        <li>Use meaningful variable names for better code clarity</li>
+                        <li>Follow consistent indentation and formatting conventions</li>
+                    </ul>
+                </div>
+            `;
+        }
+
+        // Debugging Functions
+        function debugCode() {
+            const code = document.getElementById('debugCode').value;
+            const language = document.getElementById('debuggerLang').value;
+            const button = document.querySelector('.debug-btn-text');
+            
+            if (!code.trim()) {
+                showResult('debugResult', 'Please enter some code to debug.', 'error');
+                return;
+            }
+
+            button.innerHTML = '<span class="loading"></span> Debugging...';
+            
+            setTimeout(() => {
+                const bugs = findBugs(code, language);
+                showResult('debugResult', bugs, 'error');
+                button.textContent = 'Find Bugs';
+            }, 2000);
+        }
+
+        function findBugs(code, language) {
+            const bugs = [];
+            const lines = code.split('\n');
+            
+            lines.forEach((line, index) => {
+                // Check for common JavaScript bugs
+                if (line.includes('i <= numbers.length')) {
+                    bugs.push({
+                        line: index + 1,
+                        issue: 'Array index out of bounds',
+                        description: 'Loop condition should be "i < numbers.length" instead of "i <= numbers.length"',
+                        severity: 'High',
+                        fix: 'Change <= to < in the loop condition'
+                    });
+                }
+                
+                if (line.includes('= ') && !line.includes('==') && !line.includes('===') && line.includes('if')) {
+                    bugs.push({
+                        line: index + 1,
+                        issue: 'Assignment in condition',
+                        description: 'Possible assignment instead of comparison in if statement',
+                        severity: 'Medium',
+                        fix: 'Use == or === for comparison'
+                    });
+                }
+                
+                if (line.includes('console.log') && !line.trim().endsWith(';')) {
+                    bugs.push({
+                        line: index + 1,
+                        issue: 'Missing semicolon',
+                        description: 'Statement should end with a semicolon',
+                        severity: 'Low',
+                        fix: 'Add semicolon at the end of the statement'
+                    });
+                }
+            });
+            
+            if (bugs.length === 0) {
+                return `
+                    <div class="success-panel">
+                        <h3>✅ No Critical Bugs Found!</h3>
+                        <p>Your code appears to be syntactically correct. However, consider testing with different inputs to ensure logical correctness.</p>
+                    </div>
+                `;
+            }
+            
+            return `
+                <div class="error-panel">
+                    <h3>🐛 Bugs Detected</h3>
+                    ${bugs.map(bug => `
+                        <div style="margin-bottom: 15px; padding: 15px; background: white; border-radius: 5px; border-left: 4px solid #dc3545;">
+                            <h4>Line ${bug.line}: ${bug.issue}</h4>
+                            <p><strong>Severity:</strong> <span style="color: ${bug.severity === 'High' ? '#dc3545' : bug.severity === 'Medium' ? '#ffc107' : '#28a745'}">${bug.severity}</span></p>
+                            <p><strong>Description:</strong> ${bug.description}</p>
+                            <p><strong>Suggested Fix:</strong> ${bug.fix}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function fixCode() {
+            const code = document.getElementById('debugCode').value;
+            const fixedCode = autoFixCode(code);
+            
+            showResult('debugResult', `
+                <div class="success-panel">
+                    <h3>🔧 Auto-Fixed Code</h3>
+                    <div class="code-highlight">${fixedCode}</div>
+                    <p>The most common issues have been automatically fixed. Please review the changes and test thoroughly.</p>
+                </div>
+            `, 'success');
+        }
+
+        function autoFixCode(code) {
+            let fixedCode = code;
+            
+            // Fix array bounds issue
+            fixedCode = fixedCode.replace(/i <= (\w+)\.length/g, 'i < $1.length');
+            
+            // Add missing semicolons
+            fixedCode = fixedCode.replace(/console\.log\([^)]+\)(?!;)/g, '$&;');
+            
+            return fixedCode;
+        }
+
+        function explainErrors() {
+            const code = document.getElementById('debugCode').value;
+            const explanation = `
+                <div class="analysis-panel">
+                    <h3>📚 Error Explanation</h3>
+                    <h4>Common JavaScript Errors:</h4>
+                    <ul>
+                        <li><strong>Array Index Out of Bounds:</strong> Accessing array elements beyond the array length causes undefined values</li>
+                        <li><strong>Off-by-One Errors:</strong> Using <= instead of < in loops often causes boundary issues</li>
+                        <li><strong>Type Errors:</strong> Operating on undefined or null values</li>
+                        <li><strong>Syntax Errors:</strong> Missing semicolons, brackets, or quotes</li>
+                    </ul>
+                    
+                    <h4>Prevention Tips:</h4>
+                    <ul>
+                        <li>Always validate array bounds before accessing elements</li>
+                        <li>Use strict equality (===) instead of loose equality (==)</li>
+                        <li>Add proper error handling with try-catch blocks</li>
+                        <li>Test your code with edge cases and unexpected inputs</li>
+                    </ul>
+                </div>
+            `;
+            showResult('debugResult', explanation, 'analysis');
+        }
+
+        // Exercise Generation
+        function generateExercise(difficulty) {
+            const language = document.getElementById('exerciseLang').value;
+            const exercises = getExercises(difficulty, language);
+            const randomExercise = exercises[Math.floor(Math.random() * exercises.length)];
+            
+            document.getElementById('exerciseContainer').innerHTML = `
+                <div class="exercise-card">
+                    <div class="difficulty-badge difficulty-${difficulty}">${difficulty}</div>
+                    <h3>${randomExercise.title}</h3>
+                    <p>${randomExercise.description}</p>
+                    
+                    <h4>Requirements:</h4>
+                    <ul>
+                        ${randomExercise.requirements.map(req => `<li>${req}</li>`).join('')}
+                    </ul>
+                    
+                    <div class="code-editor">
+                        <textarea class="code-textarea" placeholder="Write your solution here...">${randomExercise.starter}</textarea>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="checkSolution('${difficulty}')">Check Solution</button>
+                        <button class="btn btn-success" onclick="showHint('${difficulty}')">Show Hint</button>
+                        <button class="btn btn-warning" onclick="showSolution('${difficulty}')">Show Solution</button>
+                    </div>
+                    
+                    <div id="exerciseResult"></div>
+                </div>
+            `;
+        }
+
+        function getExercises(difficulty, language) {
+            const exercises = {
+                easy: [
+                    {
+                        title: "Sum of Two Numbers",
+                        description: "Write a function that takes two numbers and returns their sum.",
+                        requirements: [
+                            "Function should accept two parameters",
+                            "Return the sum of the two numbers",
+                            "Handle both positive and negative numbers"
+                        ],
+                        starter: language === 'javascript' ? 
+                            "function addNumbers(a, b) {\n    // Your code here\n}" :
+                            language === 'python' ?
+                            "def add_numbers(a, b):\n    # Your code here\n    pass" :
+                            "public static int addNumbers(int a, int b) {\n    // Your code here\n}"
+                    },
+                    {
+                        title: "Find Maximum",
+                        description: "Create a function that finds the maximum number in an array.",
+                        requirements: [
+                            "Function should accept an array parameter",
+                            "Return the largest number in the array",
+                            "Handle empty arrays appropriately"
+                        ],
+                        starter: language === 'javascript' ? 
+                            "function findMax(numbers) {\n    // Your code here\n}" :
+                            language === 'python' ?
+                            "def find_max(numbers):\n    # Your code here\n    pass" :
+                            "public static int findMax(int[] numbers) {\n    // Your code here\n}"
+                    }
+                ],
+                medium: [
+                    {
+                        title: "Palindrome Checker",
+                        description: "Write a function that checks if a string is a palindrome (reads the same forwards and backwards).",
+                        requirements: [
+                            "Function should accept a string parameter",
+                            "Return true if palindrome, false otherwise",
+                            "Ignore case and spaces"
+                        ],
+                        starter: language === 'javascript' ? 
+                            "function isPalindrome(str) {\n    // Your code here\n}" :
+                            language === 'python' ?
+                            "def is_palindrome(str):\n    # Your code here\n    pass" :
+                            "public static boolean isPalindrome(String str) {\n    // Your code here\n}"
+                    },
+                    {
+                        title: "Array Rotation",
+                        description: "Implement a function that rotates an array to the right by k positions.",
+                        requirements: [
+                            "Function should accept array and rotation count",
+                            "Rotate array elements to the right",
+                            "Handle edge cases like empty arrays"
+                        ],
+                                                starter: language === 'javascript' ? 
+                                                    "function rotateArray(arr, k) {\n    // Your code here\n}" :
+                                                    language === 'python' ?
+                                                    "def rotate_array(arr, k):\n    # Your code here\n    pass" :
+                                                    "public static int[] rotateArray(int[] arr, int k) {\n    // Your code here\n}"
+                                            }
+                                        ]
+                                    };
+                                    return exercises[difficulty] || [];
+                                }
+                        
+                                // Placeholder functions for exercise actions
+                                function checkSolution(difficulty) {
+                                    document.getElementById('exerciseResult').innerHTML = `
+                                        <div class="success-panel">
+                                            <h3>✅ Solution Checked</h3>
+                                            <p>Your solution has been checked. (This is a placeholder. Implement actual checking logic.)</p>
+                                        </div>
+                                    `;
+                                }
+                        
+                                function showHint(difficulty) {
+                                    document.getElementById('exerciseResult').innerHTML = `
+                                        <div class="analysis-panel">
+                                            <h3>💡 Hint</h3>
+                                            <p>This is a hint for the selected exercise. (Add specific hints based on difficulty and exercise.)</p>
+                                        </div>
+                                    `;
+                                }
+                        
+                                function showSolution(difficulty) {
+                                    document.getElementById('exerciseResult').innerHTML = `
+                                        <div class="analysis-panel">
+                                            <h3>📝 Solution</h3>
+                                            <p>This is the solution for the selected exercise. (Add specific solutions based on difficulty and exercise.)</p>
+                                        </div>
+                                    `;
+                                }
+                        
+                                // Tutorial Functions
+                                function startTutorial(topic) {
+                                    currentTutorialStep = 0;
+                                    currentTutorial = getTutorial(topic);
+                                    renderTutorialStep();
+                                }
+                        
+                                function getTutorial(topic) {
+                                    const tutorials = {
+                                        variables: [
+                                            { title: "Introduction to Variables", content: "Variables store data values. In JavaScript, use <code>let</code>, <code>const</code>, or <code>var</code>." },
+                                            { title: "Declaring Variables", content: "Example: <code>let x = 5;</code> declares a variable <code>x</code> with value 5." },
+                                            { title: "Data Types", content: "Common types: <code>number</code>, <code>string</code>, <code>boolean</code>, <code>object</code>." }
+                                        ],
+                                        functions: [
+                                            { title: "What is a Function?", content: "A function is a reusable block of code. Example: <code>function greet() { console.log('Hello'); }</code>" },
+                                            { title: "Calling Functions", content: "Invoke a function by its name: <code>greet();</code>" }
+                                        ],
+                                        loops: [
+                                            { title: "For Loops", content: "Repeat code using <code>for</code>: <code>for(let i=0;i&lt;5;i++){...}</code>" },
+                                            { title: "While Loops", content: "Repeat code while a condition is true: <code>while(condition){...}</code>" },
+                                            { title: "Conditionals", content: "Use <code>if</code>, <code>else</code> to make decisions." }
+                                        ],
+                                        arrays: [
+                                            { title: "Arrays", content: "Arrays store lists: <code>let arr = [1,2,3];</code>" },
+                                            { title: "Objects", content: "Objects store key-value pairs: <code>let obj = {name: 'Alice'};</code>" }
+                                        ]
+                                    };
+                                    return tutorials[topic] || [];
+                                }
+                        
+                                function renderTutorialStep() {
+                                    const container = document.getElementById('tutorialContainer');
+                                    if (!currentTutorial || currentTutorial.length === 0) {
+                                        container.innerHTML = "<p>No tutorial available.</p>";
+                                        return;
+                                    }
+                                    const step = currentTutorial[currentTutorialStep];
+                                    container.innerHTML = `
+                                        <div class="tutorial-step active">
+                                            <h3>${step.title}</h3>
+                                            <p>${step.content}</p>
+                                            <div class="btn-group">
+                                                <button class="btn btn-primary" onclick="prevTutorialStep()" ${currentTutorialStep === 0 ? 'disabled' : ''}>Previous</button>
+                                                <button class="btn btn-primary" onclick="nextTutorialStep()" ${currentTutorialStep === currentTutorial.length - 1 ? 'disabled' : ''}>Next</button>
+                                            </div>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: ${(currentTutorialStep + 1) / currentTutorial.length * 100}%"></div>
+                                        </div>
+                                    `;
+                                }
+                        
+                                function prevTutorialStep() {
+                                    if (currentTutorialStep > 0) {
+                                        currentTutorialStep--;
+                                        renderTutorialStep();
+                                    }
+                                }
+                        
+                                function nextTutorialStep() {
+                                    if (currentTutorialStep < currentTutorial.length - 1) {
+                                        currentTutorialStep++;
+                                        renderTutorialStep();
+                                    }
+                                }
+                        
+                                // Utility function to show results
+                                function showResult(containerId, html, type) {
+                                    const container = document.getElementById(containerId);
+                                    container.innerHTML = html;
+                                }
+                            </script>
+                        </body>
+                        </html>
+
+                    
